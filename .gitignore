@@ -1,0 +1,27 @@
+# Fusion 360
+*.f3d.lock
+~$*
+
+# Код
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.env
+build/
+dist/
+*.o
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# Система
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Временные
+*.bak
+*.tmp
