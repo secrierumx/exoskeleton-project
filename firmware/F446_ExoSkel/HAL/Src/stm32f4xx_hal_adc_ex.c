@@ -1104,6 +1104,7 @@ static void ADC_MultiModeDMAError(DMA_HandleTypeDef *hdma)
   * @}
   */
 
+
 #endif /* HAL_ADC_MODULE_ENABLED */
 /**
   * @}

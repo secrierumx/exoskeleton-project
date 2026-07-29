@@ -179,6 +179,7 @@ HAL_StatusTypeDef HAL_DMA_Init(DMA_HandleTypeDef *hdma)
     return HAL_ERROR;
   }
 
+
   /* Check the parameters */
   assert_param(IS_DMA_STREAM_ALL_INSTANCE(hdma->Instance));
   assert_param(IS_DMA_CHANNEL(hdma->Init.Channel));

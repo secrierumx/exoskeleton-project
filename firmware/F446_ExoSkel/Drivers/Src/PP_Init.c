@@ -52,12 +52,51 @@ GPIO_TypeDef* ActualPort(Pin_Name Pin)
     return Port;
 };
 
+    /* HAL Pin revealing function */
+
+uint16_t ActualPin(Pin_Name Pin)
+{
+
+    if(Pin % 16 == 0)
+       return GPIO_PIN_0;
+    else if(Pin % 16 == 1)
+        return GPIO_PIN_1;
+    else if(Pin % 16 == 2)
+        return GPIO_PIN_2;
+    else if(Pin % 16 == 3)
+        return GPIO_PIN_3;
+    else if(Pin % 16 == 4)
+        return GPIO_PIN_4;
+    else if(Pin % 16 == 5)
+        return GPIO_PIN_5;
+    else if(Pin % 16 == 6)
+        return GPIO_PIN_6;
+    else if(Pin % 16 == 7)
+        return GPIO_PIN_7;
+    else if(Pin % 16 == 8)
+        return GPIO_PIN_8;
+    else if(Pin % 16 == 9)
+        return GPIO_PIN_9;
+    else if(Pin % 16 == 10)
+        return GPIO_PIN_10;
+    else if(Pin % 16 == 11)
+        return GPIO_PIN_11;
+    else if(Pin % 16 == 12)
+        return GPIO_PIN_12;
+    else if(Pin % 16 == 13)
+        return GPIO_PIN_13;
+    else if(Pin % 16 == 14)
+        return GPIO_PIN_14;
+    else if(Pin % 16 == 15)
+        return GPIO_PIN_15;
+}
+
     /* GPIO configuration */
 
 const GPIO_InitTypeDef GPIO_Encoders_Conf = {
 
     .Pin = ((R_Axis_Enc_Pin % 16) | (R_Joint_Enc_Pin % 16) | (L_Axis_Enc_Pin % 16) | (L_Joint_Enc_Pin % 16)),
-    .Mode = GPIO_MODE_INPUT,
+    .Mode = GPIO_MODE_OUTPUT_OD,
     .Pull = GPIO_NOPULL,
     .Speed = GPIO_SPEED_FREQ_HIGH
 
@@ -82,11 +121,29 @@ void My_GPIO_Init()
     // Encoders initialization 
     GPIO_TypeDef* Port = ActualPort(R_Axis_Enc_Pin);
 
+    if(Port == GPIOA)
+        __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    else if(Port == GPIOB)
+        __HAL_RCC_GPIOB_CLK_ENABLE();
+    
+    else if(Port == GPIOC)
+        __HAL_RCC_GPIOC_CLK_ENABLE();
+
     HAL_GPIO_Init(Port, &GPIO_Encoders_Conf);
 
 
     // Tenso initialization
     Port = ActualPort(R_Toes_Tenso_Pin);
+
+    if(Port == GPIOA)
+        __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    else if(Port == GPIOB)
+        __HAL_RCC_GPIOB_CLK_ENABLE();
+    
+    else if(Port == GPIOC)
+        __HAL_RCC_GPIOC_CLK_ENABLE();
 
     HAL_GPIO_Init(Port, &GPIO_Tenso_Conf);
 

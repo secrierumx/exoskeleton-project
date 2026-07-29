@@ -327,6 +327,19 @@ HAL_StatusTypeDef HAL_SPI_Init(SPI_HandleTypeDef *hspi)
   assert_param(IS_SPI_BAUDRATE_PRESCALER(hspi->Init.BaudRatePrescaler));
   assert_param(IS_SPI_FIRST_BIT(hspi->Init.FirstBit));
   assert_param(IS_SPI_TIMODE(hspi->Init.TIMode));
+
+  /* Init periph */
+    
+  HAL_SPI_MspInit(hspi);
+
+  if(hspi->Instance == SPI2)
+  {
+    hspi->Init.Mode = SPI_MODE_MASTER;
+    hspi->Init.Direction = SPI_DIRECTION_1LINE;
+    hspi->Init.DataSize = SPI_DATASIZE_8BIT;
+    hspi->Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+  }
+
   if (hspi->Init.TIMode == SPI_TIMODE_DISABLE)
   {
     assert_param(IS_SPI_CPOL(hspi->Init.CLKPolarity));

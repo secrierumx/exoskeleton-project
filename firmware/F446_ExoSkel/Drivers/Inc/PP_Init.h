@@ -10,4 +10,7 @@
 
 void My_GPIO_Init();
 
+GPIO_TypeDef* ActualPort(Pin_Name Pin);
+uint16_t ActualPin(Pin_Name Pin);
+
 #endif

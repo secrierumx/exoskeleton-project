@@ -336,6 +336,8 @@ HAL_StatusTypeDef HAL_ADC_Init(ADC_HandleTypeDef *hadc)
     assert_param(IS_ADC_EXT_TRIG_EDGE(hadc->Init.ExternalTrigConvEdge));
   }
 
+  HAL_ADC_MspInit(hadc);
+
   if (hadc->State == HAL_ADC_STATE_RESET)
   {
 #if (USE_HAL_ADC_REGISTER_CALLBACKS == 1)
@@ -1906,13 +1908,24 @@ uint32_t HAL_ADC_GetError(ADC_HandleTypeDef *hadc)
 static void ADC_Init(ADC_HandleTypeDef *hadc)
 {
   ADC_Common_TypeDef *tmpADC_Common;
-
   /* Set ADC parameters */
   /* Pointer to the common control register to which is belonging hadc    */
   /* (Depending on STM32F4 product, there may be up to 3 ADCs and 1 common */
-  /* control register)                                                    */
-  tmpADC_Common = ADC_COMMON_REGISTER(hadc);
+  /* control register)                      */
 
+  
+  /* My parameters */
+
+  hadc->Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV2;
+  hadc->Init.ContinuousConvMode = DISABLE;
+  hadc->Init.ScanConvMode = DISABLE;
+  hadc->Init.DMAContinuousRequests = DISABLE;
+  hadc->Init.Resolution = ADC_RESOLUTION12b;
+
+  /*-----------------------------------------------------*/
+
+
+  tmpADC_Common = ADC_COMMON_REGISTER(hadc);
   /* Set the ADC clock prescaler */
   tmpADC_Common->CCR &= ~(ADC_CCR_ADCPRE);
   tmpADC_Common->CCR |=  hadc->Init.ClockPrescaler;

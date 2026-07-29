@@ -11,26 +11,37 @@ const typedef enum
 
 
 // Right leg Ecnoders Pins
-#define R_Axis_Enc_Pin                B1
-#define R_Joint_Enc_Pin               B2
+#define R_Axis_Enc_Pin                  B1
+#define R_Joint_Enc_Pin                 B2
 
 // Left leg Encoders Pins
-#define L_Axis_Enc_Pin                B3
-#define L_Joint_Enc_Pin               B4
+#define L_Axis_Enc_Pin                  B3
+#define L_Joint_Enc_Pin                 B4
 
 /* !!! ENCODERS MUST BE ON THE SAME PORT IF NOT THEN REWRITE My_GPIO_Init !!! */
 
 // Right leg toes and heels tenso sensors pins
-#define R_Toes_Tenso_Pin              A2
-#define R_Heel_Tenso_Pin              A3
-#define R_F_Shin_Tenso_Pin            A4
-#define R_B_Shin_Tenso_Pin            A5
+#define R_Toes_Tenso_Pin                A2
+#define R_Heel_Tenso_Pin                A3
+#define R_F_Shin_Tenso_Pin              A4
+#define R_B_Shin_Tenso_Pin              A5
 
 // Left leg toes and heels tenso sensors pins
-#define L_Toes_Tenso_Pin              A6
-#define L_Heel_Tenso_Pin              A7
-#define L_F_Shin_Tenso_Pin            A8
-#define L_B_Shin_Tenso_Pin            A9
+#define L_Toes_Tenso_Pin                A6
+#define L_Heel_Tenso_Pin                A7
+#define L_F_Shin_Tenso_Pin              A8
+#define L_B_Shin_Tenso_Pin              A9
+
+// SPI pins for Encoders
+
+#define SPI_MISO_Pin                    C2
+#define SPI_SCK_Pin                     C7
+
+#define R_Axis_Enc_CS_Pin               C3
+#define R_Joint_Enc_CS_Pin              C4
+
+#define L_Axis_Enc_CS_Pin               C5
+#define L_Joint_Enc_CS_Pin              C6
 
 /* !!! TENSO MUST BE ON THE SAME PORT IF NOT THEN REWRITE My_GPIO_Init !!! */
 
